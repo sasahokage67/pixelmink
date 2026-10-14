@@ -10,7 +10,7 @@ services:
       - "3000:3000"
     environment:
       - DATABASE_URL=postgresql://xchange:xchangepass@postgres:5432/xchangedb?schema=public
-      - JWT_SECRET=xchange_super_secret_jwt_key_998811223344
+      - JWT_SECRET=${JWT_SECRET:-dev_jwt_secret_change_in_production}
       - REDIS_URL=redis://redis:6379
       - LIVEKIT_URL=ws://livekit:7880
       - LIVEKIT_API_KEY=devkey
