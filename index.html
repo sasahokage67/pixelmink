@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Ким Александр</title>
+<meta name="claude:search" content="Личный сайт Кима Александра (@sasahokage): роботы, сайты и хакатоны. Белая минималистичная страница в духе презентаций Apple. При прокрутке робот на парящем острове с цветами разбирается на части, а квадратное окошко перерисовывает его в другом стиле.">
+<meta name="description" content="Ким Александр, @sasahokage. Роботы, сайты и хакатоны.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Onest;src:url(onest-cyrillic-wght-normal.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:Onest;src:url(onest-latin-wght-normal.woff2);font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+:root{--ink:#1d1d1f;--soft:#6e6e73;--blue:#0a2ee0;--pad:clamp(20px,5vw,80px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:#fff}
+body{margin:0;background:#fff;color:var(--ink);font:400 clamp(17px,1.35vw,21px)/1.45 -apple-system,BlinkMacSystemFont,Onest,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+h1,h2,p{margin:0}
+h1,h2{font-weight:650;letter-spacing:-.035em;line-height:1.03;text-wrap:balance}
+h1{font-size:clamp(48px,min(8.4vw,14.5vh),132px)}
+h2{font-size:clamp(38px,5.6vw,88px)}
+p{color:var(--soft);text-wrap:pretty;max-width:30em}
+a{color:var(--blue);text-decoration:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:4px}
+header{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:space-between;padding:6px var(--pad);background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(1.8) blur(18px);backdrop-filter:saturate(1.8) blur(18px);font-size:15px;font-weight:550}
+header a{color:var(--ink);padding:10px 0}header a:hover{color:var(--blue)}
+
+#robot{height:680vh;position:relative}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#gl,#air{position:absolute;inset:0;width:100%;height:100%;display:block}
+#air{pointer-events:none}
+.cap{position:absolute;opacity:0;visibility:hidden}
+#hi{top:clamp(74px,11vh,120px);left:0;right:0;text-align:center;padding:0 20px;opacity:1;visibility:visible}
+#hi p{margin:.55em auto 0;font-size:1.15em}
+.side{bottom:clamp(36px,9vh,96px);left:var(--pad);width:min(34vw,460px)}
+.side.up{bottom:auto;top:clamp(84px,14vh,150px);width:min(30vw,420px)}
+.side h2{font-size:clamp(34px,3.9vw,62px)}
+.side p{margin-top:.8em}
+.lab{position:absolute;left:0;top:0;opacity:0;font-size:16px;font-weight:550;white-space:nowrap;color:var(--ink);pointer-events:none;will-change:transform}
+.lab::before{content:"";position:absolute;width:9px;height:9px;margin:-4.5px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 5px rgba(255,255,255,.75)}
+.lab i{position:absolute;left:0;top:0;height:1px;width:var(--l,90px);background:var(--ink);transform-origin:0 0}
+.lab span{position:absolute;left:calc(var(--l,90px) + 10px);top:-.75em;background:rgba(255,255,255,.82);padding:0 6px;border-radius:5px}
+.lab.lf i{left:auto;right:0}.lab.lf span{left:auto;right:calc(var(--l,90px) + 10px)}
+
+#sait{height:330vh;position:relative}
+#sait .pin{display:grid;place-items:center}
+#vt{position:absolute;top:clamp(80px,13vh,140px);left:0;right:0;text-align:center;padding:0 20px}
+#vt p{margin:.7em auto 0}
+#win{position:relative;overflow:hidden;outline:1px solid #1d1d1f;outline-offset:-1px;background:#26282c url(forest.jpg) center/cover}
+#win video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#win p{position:absolute;left:var(--pad);bottom:clamp(28px,7vh,72px);color:#fff;font-size:clamp(26px,3.2vw,50px);line-height:1.12;letter-spacing:-.02em;font-weight:600;max-width:15em;opacity:0;text-shadow:0 1px 24px rgba(0,0,0,.45)}
+
+.row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,90px);align-items:center;max-width:1560px;margin:0 auto;padding:clamp(80px,13vh,170px) var(--pad)}
+.row.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.row.flip .pic{order:2}
+.row p{margin-top:1em}
+.pic{aspect-ratio:16/10;border:1px solid #1d1d1f;overflow:hidden}
+.pic video{width:100%;height:100%;display:block;object-fit:cover}
+
+#kontakt{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;background:#59606b url(sea.jpg) center/cover;color:#fff;text-align:center;padding:clamp(100px,17vh,190px) 20px 60px;margin-top:clamp(40px,8vh,110px)}
+#kontakt video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#kontakt div{position:relative}
+#kontakt p{margin:1em auto 0;color:#fff}
+#kontakt ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:34px 0 0;padding:0}
+#kontakt li a{display:block;padding:15px 28px;border-radius:99px;background:#fff;color:#1d1d1f;font-weight:550;transition:background .2s,color .2s}
+#kontakt li a:hover{background:#1d1d1f;color:#fff}
+#kontakt :focus-visible{outline-color:#fff}
+footer{padding:26px var(--pad) 40px;font-size:14px}
+footer p{max-width:62em}
+
+@media(max-aspect-ratio:1/1){
+ .side,.side.up{top:auto;left:20px;right:20px;width:auto;bottom:clamp(24px,5vh,60px)}
+ .row,.row.flip{grid-template-columns:minmax(0,1fr);padding-block:70px}.row.flip .pic{order:0}
+ .lab{font-size:14px}
+}
+.nogl #robot,.nogl #sait{height:auto}.nogl .cap{position:static;opacity:1;visibility:visible;width:auto;padding:30px 20px}.nogl #robot .pin,.nogl #sait .pin{position:static;height:auto;overflow:visible}.nogl .lab,.nogl #gl,.nogl #air{display:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><a href="#robot">Ким Александр</a><a href="#kontakt">Написать</a></header>
+<main>
+<section id="robot"><div class="pin">
+ <canvas id="gl" role="img" aria-label="Робот на парящем острове с травой, цветами и цветущим деревом. При прокрутке он разбирается на части и собирается обратно."></canvas>
+ <canvas id="air" aria-hidden="true"></canvas>
+ <div class="cap" id="hi" data-a="-1" data-b=".09"><h1>Ким Александр</h1><p>Роботы, сайты и хакатоны.</p></div>
+ <div class="cap side" data-a=".17" data-b=".31"><h2>Карбон, 3D-печать и&nbsp;немного весны</h2><p>Поводи по острову окошком. Внутри него всё выглядит иначе.</p></div>
+ <div class="cap side" data-a=".45" data-b=".62"><h2>Весь на виду</h2><p>Листай назад, и он соберётся обратно.</p></div>
+ <div class="cap side up" data-a=".82" data-b="9"><h2>Я&nbsp;собираю роботов</h2><p>Играю в FTC за команду FIZTEX #38028.</p></div>
+ <div class="lab" data-k="turret" data-dx="1"><i></i><span>Поворотная башня</span></div>
+ <div class="lab" data-k="deck" data-dx="1"><i></i><span>Плата и питание</span></div>
+ <div class="lab" data-k="plateR" data-dx="1"><i></i><span>Карбоновый борт</span></div>
+ <div class="lab lf" data-k="intake" data-dx="-1"><i></i><span>Захват для мячей</span></div>
+</div></section>
+
+<section id="sait"><div class="pin">
+ <div id="vt"><h2>Я&nbsp;делаю сайты</h2><p>Каждый начинается с одного окошка.</p></div>
+ <div id="win"><video src="forest.mp4" poster="forest.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><p>А&nbsp;дальше в нём вырастает целый мир</p></div>
+</div></section>
+
+<section class="row"><div class="pic"><video src="peaks.mp4" poster="peaks.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div><div><h2>Я&nbsp;написал статью</h2><p>«Signal, Not Verdict», в соавторстве. О финансовой интуиции и о том, как она формируется.</p></div></section>
+
+<section class="row flip"><div class="pic"><video src="city.mp4" poster="city.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video></div><div><h2>Я&nbsp;хожу на хакатоны</h2><p>Придумать, собрать и показать, пока не вышло время.</p></div></section>
+
+<section id="kontakt"><video src="sea.mp4" poster="sea.jpg" muted loop playsinline preload="metadata" aria-hidden="true"></video><div><h2>Давай <span style="white-space:nowrap">что-нибудь</span> соберём</h2><p>Мой ник везде один: @sasahokage</p>
+<ul><li><a href="https://t.me/sasahokage">Telegram</a></li><li><a href="https://www.instagram.com/sasahokage/">Instagram</a></li><li><a href="https://www.tiktok.com/@sasahokage">TikTok</a></li></ul></div></section>
+</main>
+<footer><p>Робот на острове собран в 3D по видео команды 18270 RoboPlayers, это их робот. Остров, цветы и дерево нарисованы для этого сайта.</p></footer>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
