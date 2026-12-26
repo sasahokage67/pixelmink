@@ -1,5 +1,5 @@
 // The picture is painted twice: as it is, and inside the window (or a manga page) in another style.
-export const POST=`precision highp float;
+const F=`precision highp float;
 uniform sampler2D tC;uniform highp sampler2D tD;uniform vec2 res;uniform vec4 win;uniform vec3 fx;uniform vec2 nf,fog;uniform float sty,nxt,cut,time,px,spd,pan,frameW,fade;
 varying vec2 vUv;
 float L(vec3 c){return dot(c,vec3(.30,.59,.11));}
@@ -8,8 +8,8 @@ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h
 float fbm(vec2 p){return n(p)*.5+n(p*2.03+7.)*.25+n(p*4.1+3.)*.125+n(p*8.3)*.0625;}
 vec3 tone(vec3 c){float x=min(c.r,min(c.g,c.b)),o=x<.08?x-6.25*x*x:.04;c-=o;float p=max(c.r,max(c.g,c.b));if(p>=.76){float d=.24,q=1.-d*d/(p+d-.76);c*=q/p;float g=1.-1./(.15*(p-q)+1.);c=mix(c,vec3(q),g);}return mix(12.92*c,1.055*pow(max(c,0.),vec3(1./2.4))-.055,step(.0031308,c));}
 float dep(vec2 u){float z=texture2D(tD,u).x;return nf.x*nf.y/(nf.y-z*(nf.y-nf.x));}
-vec4 raw(vec2 u){vec4 c=texture2D(tC,u);if(c.a<.004)return vec4(0.);float a=c.a*(1.-smoothstep(fog.x,fog.y,dep(u)));return vec4(tone(c.rgb/c.a)*a,a);}
-vec4 raw0(vec2 u){vec4 c=texture2D(tC,u);if(c.a<.004)return vec4(0.);return vec4(tone(c.rgb/c.a)*c.a,c.a);}
+vec4 raw(vec2 u){return texture2D(tC,u);}
+vec4 raw0(vec2 u){return texture2D(tC,u);}
 vec3 at(vec2 u){vec4 c=raw0(u);return c.rgb+1.-c.a;}
 // four-corner smoothing: turns grass and leaves into flat brush shapes
 vec4 brush(vec2 u,float r){vec4 best=vec4(0.);float mv=9.;for(int q=0;q<4;q++){vec2 s=vec2(q<2?-1.:1.,(q==0||q==2)?-1.:1.);vec4 m=vec4(0.);float v=0.,w=0.;for(int i=0;i<3;i++)for(int j=0;j<3;j++){vec4 c=raw0(u+s*vec2(float(i),float(j))*r/res);m+=c;float l=L(c.rgb);v+=l*l;w+=l;}m/=9.;w/=9.;v=v/9.-w*w;if(v<mv){mv=v;best=m;}}return best;}
@@ -41,3 +41,28 @@ void main(){vec2 p=vec2(vUv.x,1.-vUv.y)*res;vec4 c=raw(vUv);c*=fade;
  vec2 q=(p-win.xy)/win.zw;if(win.z>2.&&q.x>=0.&&q.x<=1.&&q.y>=0.&&q.y<=1.){vec2 d=min(p-win.xy,win.xy+win.zw-p);vec2 ct=win.xy+win.zw*.5;if(min(d.x,d.y)<frameW)c=vec4(.11,.11,.12,1.);else{vec3 o=look(q.x<cut?nxt:sty,vUv,p,ct,win.w*.62);if(abs(q.x-cut)*win.z<px&&cut>0.)o=vec3(.11);c=vec4(o,1.);}}
  if(pan>.001){float a;vec3 o=page(p,a);if(a>.5)c=vec4(o,1.);}
  gl_FragColor=c;}`;
+
+// first pass: real colours, haze, and the energy flame that grows from the robot's own outline
+const R=`precision highp float;
+uniform sampler2D tC,tM,tH;uniform highp sampler2D tD;uniform vec2 res,nf,fog;uniform vec4 box;uniform float time,aur;varying vec2 vUv;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fbm(vec2 p){return n(p)*.5+n(p*2.03+7.)*.25+n(p*4.1+3.)*.125+n(p*8.3)*.0625;}
+vec3 tone(vec3 c){float x=min(c.r,min(c.g,c.b)),o=x<.08?x-6.25*x*x:.04;c-=o;float p=max(c.r,max(c.g,c.b));if(p>=.76){float d=.24,q=1.-d*d/(p+d-.76);c*=q/p;float g=1.-1./(.15*(p-q)+1.);c=mix(c,vec3(q),g);}return mix(12.92*c,1.055*pow(max(c,0.),vec3(1./2.4))-.055,step(.0031308,c));}
+vec4 flame(vec2 u){vec2 q=(u-box.xy)/box.zw;if(aur<.02||abs(q.x)>2.6||q.y<-1.6||q.y>4.5)return vec4(0.);
+ vec2 e=1.2/vec2(textureSize(tH,0));float here=texture2D(tM,u).r,f=texture2D(tH,u).r*.4+.15*(texture2D(tH,u+vec2(e.x,0.)).r+texture2D(tH,u-vec2(e.x,0.)).r+texture2D(tH,u+vec2(0.,e.y)).r+texture2D(tH,u-vec2(0.,e.y)).r);
+ float nz=fbm(vec2(q.x*4.6,q.y*2.1-time*3.1))-.45;float d=f+nz*.46*(1.-f*.75);float b=smoothstep(.16,.25,d),c=smoothstep(.34,.42,d),e2=smoothstep(.60,.68,d),w=smoothstep(.90,1.,d);
+ vec3 col=mix(vec3(.47,.22,1.),vec3(.08,.36,1.),c);col=mix(col,vec3(.20,.76,1.),e2);col=mix(col,vec3(.88,.98,1.),w);
+ float pw=min(aur,1.6),a=b*(.50+.20*c+.10*e2)*min(1.,.45+pw*.6),ga=smoothstep(.0,.5,f)*.16;vec3 gc=vec3(.35,.40,1.);float A=a+ga*(1.-a);vec3 o=(col*a+gc*ga*(1.-a))/max(A,.001);A*=1.-smoothstep(.35,.95,here)*.98;return vec4(o*A,A);}
+void main(){vec4 c=texture2D(tC,vUv);vec4 o=vec4(0.);if(c.a>.004){float z=texture2D(tD,vUv).x,d=nf.x*nf.y/(nf.y-z*(nf.y-nf.x));float a=c.a*(z>.99999?1.:1.-smoothstep(fog.x,fog.y,d));o=vec4(tone(c.rgb/c.a)*a,a);}
+ vec4 f=flame(vUv);gl_FragColor=f+o*(1.-f.a);}`;
+// the flame itself: heat starts on the robot, is carried up by a restless wind and cools
+const S=`precision highp float;uniform sampler2D tM,tH;uniform vec4 box;uniform float time,aur,dt;varying vec2 vUv;
+float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fbm(vec2 p){return n(p)*.5+n(p*2.03+7.)*.25+n(p*4.1+3.)*.125+n(p*8.3)*.0625;}
+void main(){vec2 u=vUv,q=(u-box.xy)/box.zw;float a=n(vec2(q.x*2.1+4.,q.y*1.5-time*1.9))-.5,b=n(vec2(q.x*5.3+11.,q.y*3.6-time*3.3))-.5,s=n(vec2(q.x*3.4,time*1.3));float pw=min(aur,1.6);
+ vec2 v=vec2((a*2.6+b*2.4)*box.z*(.8+.5*pw)-q.x*box.z*.18,box.w*(1.5+1.7*pw)*(.45+1.1*s));vec2 o=u-v*dt;vec2 e=1./vec2(textureSize(tH,0));
+ float h0=texture2D(tH,o).r*.6+.1*(texture2D(tH,o+vec2(e.x,0.)).r+texture2D(tH,o-vec2(e.x,0.)).r+texture2D(tH,o+vec2(0.,e.y)).r+texture2D(tH,o-vec2(0.,e.y)).r);
+ h0=h0*exp(-dt*(3.1-1.15*pw+2.6*b+2.2*(s-.5)))-dt*.42;float m=smoothstep(.2,.8,texture2D(tM,u).r)*step(.02,aur);gl_FragColor=vec4(max(max(h0,0.),m),0.,0.,1.);}`;
+export const POST={F,R,S};

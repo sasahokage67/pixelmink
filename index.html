@@ -39,10 +39,10 @@ main{height:2040vh;position:relative}
 .mid{left:0;right:0;text-align:center;padding:0 20px;top:clamp(78px,11vh,124px)}
 .mid p{margin:.7em auto 0;font-size:1.1em}
 #hi{z-index:0;top:clamp(76px,11.5vh,130px)}#hi p{margin-top:.5em}
-.side{left:var(--pad);bottom:clamp(40px,11vh,120px);width:min(33vw,500px)}
+.side{left:var(--pad);bottom:clamp(40px,11vh,120px);width:min(35vw,560px)}
 .side.rt{left:auto;right:var(--pad)}
 .side.up{bottom:auto;top:clamp(84px,15vh,150px);width:min(30vw,440px)}
-.side p{margin-top:.8em}
+.side p{margin-top:.8em;max-width:20em}
 #world{left:var(--pad);bottom:clamp(40px,10vh,110px);max-width:min(88vw,13em);font-size:clamp(34px,4.6vw,76px)}
 #world h2{color:#fff;font-size:inherit;text-shadow:0 2px 30px rgba(8,30,70,.55),0 0 4px rgba(8,30,70,.35)}
 .lab{position:fixed;z-index:2;left:0;top:0;opacity:0;font-size:16px;font-weight:550;white-space:nowrap;pointer-events:none}
@@ -83,8 +83,8 @@ footer p{max-width:62em}
 <header><a href="#top">Ким Александр</a><a href="#kontakt">Написать</a></header>
 <main id="top">
 <div class="cap mid" id="hi" data-a="-9" data-b=".62"><h1 data-w>Ким Александр</h1><p>Роботы, сайты и хакатоны.</p></div>
-<canvas id="gl" aria-hidden="true"></canvas><div id="still" aria-hidden="true"><img src="s0.jpg" alt="" loading="lazy"><img src="s1.jpg" alt="" loading="lazy"><img src="s2.jpg" alt="" loading="lazy"><img src="s3.jpg" alt="" loading="lazy"><img src="s4.jpg" alt="" loading="lazy"></div>
-<div class="cap side" data-a="1.0" data-b="2.35"><h2 data-w>Карбон, 3D-печать и&nbsp;немного весны</h2><p>Поводи по острову окошком. Внутри него всё выглядит иначе.</p></div>
+<canvas id="gl" aria-hidden="true"></canvas><div id="still" aria-hidden="true"><img src="s0.jpg?v=5" alt="" loading="lazy"><img src="s1.jpg?v=5" alt="" loading="lazy"><img src="s2.jpg?v=5" alt="" loading="lazy"><img src="s3.jpg?v=5" alt="" loading="lazy"><img src="s4.jpg?v=5" alt="" loading="lazy"></div>
+<div class="cap side" data-a="1.0" data-b="2.35"><h2 data-w>Карбон, 3D-печать и&nbsp;немного весны</h2><p>Поводи по острову окошком: внутри него всё выглядит иначе. А&nbsp;если нажать, робот выстрелит.</p></div>
 <div class="cap side" data-a="3.15" data-b="4.45"><h2 data-w>Весь на виду</h2><p>Листай назад, и он соберётся обратно.</p></div>
 <div class="cap side up" data-a="5.05" data-b="6.15"><h2 data-w>Я&nbsp;собираю роботов</h2><p>Играю в FTC за команду FIZTEX #38028.</p></div>
 <div class="cap mid" data-a="6.75" data-b="7.95"><h2 data-w>Я&nbsp;делаю сайты</h2><p>Каждый начинается с одного окошка.</p></div>
@@ -95,13 +95,13 @@ footer p{max-width:62em}
 <div id="kontakt"></div>
 <div class="cap mid" data-a="17.45" data-b="99"><h2 data-w>Давай что-нибудь соберём</h2><p>Мой ник везде один: @sasahokage</p>
 <ul><li><a href="https://t.me/sasahokage">Telegram</a></li><li><a href="https://www.instagram.com/sasahokage/">Instagram</a></li><li><a href="https://www.tiktok.com/@sasahokage">TikTok</a></li></ul></div>
-<div class="lab" data-k="turret" data-dx="1"><i></i><span>Поворотная башня</span></div>
-<div class="lab" data-k="deck" data-dx="1"><i></i><span>Плата и питание</span></div>
-<div class="lab" data-k="plateR" data-dx="1"><i></i><span>Карбоновый борт</span></div>
-<div class="lab lf" data-k="intake" data-dx="-1"><i></i><span>Захват для мячей</span></div>
-<div aria-hidden="true"><div class="sfx" id="sfx-bot"><b>ВЖЖЖ</b></div><div class="sfx" id="sfx-deer"><b>!</b></div><div class="sfx" id="sfx-fox"><b><s>В</s><s>Ж</s><s>У</s><s>Х</s><s>!</s></b></div><div class="sfx" id="sfx-whale"><b>ПЛЮХ!</b></div></div>
+<div class="lab" data-k="turret" data-dx="1"><i></i><span>Башня с шутером</span></div>
+<div class="lab" data-k="w1" data-dx="1"><i></i><span>Меканум-колёса</span></div>
+<div class="lab" data-k="sideL" data-dx="1"><i></i><span>Карбоновый борт</span></div>
+<div class="lab lf" data-k="in1" data-dx="-1"><i></i><span>Захват для мячей</span></div>
+<div aria-hidden="true"><div class="sfx" id="sfx-bot"><b>ВЖЖЖ</b></div><div class="sfx" id="sfx-shot"><b>БАМ!</b></div><div class="sfx" id="sfx-deer"><b>!</b></div><div class="sfx" id="sfx-fox"><b><s>В</s><s>Ж</s><s>У</s><s>Х</s><s>!</s></b></div><div class="sfx" id="sfx-whale"><b>ПЛЮХ!</b></div></div>
 </main>
-<footer><p>Робот на острове собран в 3D по видео команды 18270 RoboPlayers, это их робот. Острова, растения и животные сделаны для этого сайта.</p></footer>
+<footer><p>Робот на острове настоящий: это CAD-модель робота FIZTEX, только перекрашенная. Острова, растения и животные сделаны для этого сайта.</p></footer>
 <script type="module" src="./main.js"></script>
 </body>
 </html>
